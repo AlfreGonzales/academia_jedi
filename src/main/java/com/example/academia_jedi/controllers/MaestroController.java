@@ -1,6 +1,7 @@
 package com.example.academia_jedi.controllers;
 
 import com.example.academia_jedi.dto.MaestroDto;
+import com.example.academia_jedi.entities.Especialidad;
 import com.example.academia_jedi.entities.Maestro;
 import com.example.academia_jedi.services.MaestroService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -111,5 +112,13 @@ public class MaestroController {
     ) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/filtrar/{especialidad}")
+    @Operation(summary = "Filtrar maestros", description = "Filtra maestros de acuerdo a su especilidad")
+    @ApiResponse(responseCode = "200", description = "Lista de maestros devuelta con exito")
+    @ApiResponse(responseCode = "400", description = "La especialidad no existe")
+    public ResponseEntity<List<Maestro>> filtrarPorEspecialidad(@PathVariable Especialidad especialidad) {
+        return ResponseEntity.ok(service.filtrarPorEspecialidad(especialidad.name()));
     }
 }

@@ -64,7 +64,7 @@ public class MaestroService {
         return Maestro.builder().id(id).nombre(m.getNombre()).especialidad(m.getEspecialidad()).build();
     }
 
-    public List<Maestro> filtrarPorRango(String especialidad) {
+    public List<Maestro> filtrarPorEspecialidad(String especialidad) {
         if (!esEspecialidadValida(especialidad.toUpperCase())) {
             throw new BadRequestException("La especialidad no existe");
         }

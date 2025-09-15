@@ -27,6 +27,11 @@ public class AsignacionService {
         if (maestro.getPadawanIds().contains(padawanId)) {
             throw new BadRequestException("El padawan ya esta asignado a este maestro");
         }
+        Maestro maestroAnterior = maestroRepo.findAll().stream().filter(m -> m.getPadawanIds().contains(padawanId)).findFirst().orElse(null);
+        if (maestroAnterior != null) {
+            maestroAnterior.getPadawanIds().remove(padawanId);
+            maestroRepo.save(maestroAnterior);
+        }
         maestro.getPadawanIds().add(padawanId);
         maestroRepo.save(maestro);
     }

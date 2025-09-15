@@ -2,6 +2,7 @@ package com.example.academia_jedi.controllers;
 
 import com.example.academia_jedi.dto.PadawanDto;
 import com.example.academia_jedi.entities.Padawan;
+import com.example.academia_jedi.entities.Rango;
 import com.example.academia_jedi.services.PadawanService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -122,5 +123,13 @@ public class PadawanController {
     ) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/filtrar/{rango}")
+    @Operation(summary = "Filtrar padawans", description = "Filtra padawans de acuerdo a su rango")
+    @ApiResponse(responseCode = "200", description = "Lista de padawans devuelta con exito")
+    @ApiResponse(responseCode = "400", description = "El rango no existe")
+    public ResponseEntity<List<Padawan>> filtrarPorRango(@PathVariable Rango rango) {
+        return ResponseEntity.ok(service.filtrarPorRango(rango.name()));
     }
 }
