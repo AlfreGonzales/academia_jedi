@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: academia_jedi
+
+api:
+  title: "Academia Jedi API"
+  version: "1.0.0"
